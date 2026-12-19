@@ -1,0 +1,9 @@
+{
+  "id": "taskmaster-ai-workspace",
+  "name": "Taskmaster - AI Workspace",
+  "version": "0.1.0",
+  "minAppVersion": "1.13.0",
+  "description": "Write tasks in Markdown, choose a local AI program and carry decisions across turns on Windows.",
+  "author": "Token Devourer",
+  "isDesktopOnly": true
+}
