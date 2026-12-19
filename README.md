@@ -1,8 +1,22 @@
 # Taskmaster - AI Workspace for Obsidian
 
-Keep a task, its decisions and the next question in one Markdown note. Choose Gemini, Claude or ChatGPT for each turn. Tomorrow you can open the note, check what the model remembers and pick up where you left off.
+**Taskmaster is an AI workspace inside Obsidian.** Plan a feature, compare designs or write a test plan in a Markdown note. Connect Claude Code for Claude, Codex CLI for ChatGPT or Antigravity CLI for Gemini.
 
-**Windows desktop only.** The manifest requires Obsidian 1.13.0 or later. The manual package was tested with Obsidian 1.13.7 and 1.15.1. You can create tasks and save drafts offline. AI replies require an internet connection, an eligible account and one separately installed command-line program. Your provider may require payment and each retry can count toward your limits.
+**The memory belongs to the task, not the chat.** Switch assistants without copying a transcript or explaining the project all over again.
+
+## Why Taskmaster?
+
+- **Start fresh on every send.** Taskmaster sends your new message, the latest task summary, the task status and any project context you provide. It leaves the conversation history out.
+- **See what carries over.** After each successful turn, **Memory** summarizes decisions, progress and open questions. Check it before you switch assistants and add any missing detail to your next message.
+- **Keep the original answers.** The full history stays in **Responses** in your Markdown note. You can search it in Obsidian and read it even with Taskmaster disabled.
+
+For example, ask Claude to design a checkout that lets customers buy without an account. Tomorrow, check that **Memory** includes guest checkout, switch to ChatGPT and ask *“Which edge cases should we test?”* ChatGPT gets the decision without the entire design discussion.
+
+[Install on Windows](#install-on-windows) · [Try a practice task](#try-one-task)
+
+## Requirements and privacy
+
+**Windows desktop only.** Taskmaster requires Obsidian 1.13.0 or later. The manual package was tested with Obsidian 1.13.7 and 1.15.1. You can create tasks and save drafts offline. AI replies require an internet connection, an eligible account and [one separately installed AI program](docs/tasks.md). Your provider may require payment and each retry can count toward your limits.
 
 **Before connecting**, know what leaves your PC. Taskmaster launches your chosen executable outside the vault. That program can contact Google, Anthropic or OpenAI to check access and process your task. It runs in a folder you choose and may load files, instructions or tools. Checks use `%LOCALAPPDATA%\Taskmaster\checks`. The plugin sends Draft, Memory, state and optional context to the program. It has no telemetry, installer or account manager. [Read the privacy and security guide](docs/safety.md) before using real data.
 
@@ -38,7 +52,7 @@ Find the saved note in `Taskmaster/Saturday ride.md`. You can read it with the p
 ## Go further
 
 - [Choose a provider, save work and resume a task](docs/tasks.md)
-- [How memory works and when to use a terminal or editor](docs/workflow.md)
+- [How task memory works across assistants](docs/workflow.md)
 - [What gets shared, permissions and account changes](docs/safety.md)
 - [Fix a failed turn, disable the plugin or roll back](docs/recovery.md)
 - [Build, test and write an example provider](docs/development.md)

@@ -8,17 +8,19 @@ Ask for a 30-minute bike ride on quiet streets. Read the answer, then expand Mem
 
 Each send starts a fresh run. The [prompt builder](../src/note.ts) supplies the latest summary, state, new message and optional context. A long Responses section stays available for you to read. The summary can still grow, omit details or contain mistakes. This design makes the input easier to inspect. It offers no measured guarantee about cost, speed or answer quality.
 
-## Choose the right surface
+## What Taskmaster adds to your AI tools
 
-The comparisons below describe these workflows. Provider features and defaults can change.
+**One task across assistants.** The same Draft, Memory and Responses follow you from Claude to ChatGPT to Gemini. You can switch without moving a conversation between a terminal, an editor and a chat window.
 
-| Where you work | What it is good at | Why Taskmaster takes a different approach | What you give up |
-| --- | --- | --- | --- |
-| [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) | Inspecting files, editing code and running tools in a project. | For planning, Taskmaster requests read-only, ephemeral Codex runs with the shell disabled. The note keeps the decisions across runs. | You supply the relevant material. Use the CLI directly to implement changes or run tests. |
-| [Interactive Claude Code](https://code.claude.com/docs/en/interactive-mode) | Conversing in a terminal and reviewing changes with interactive controls. | Taskmaster sends one structured request through the official executable. It validates the result before replacing Memory. | No interactive tool approvals or terminal conversation controls in the task panel. An invalid structured answer may require a retry. |
-| [Codex in an editor](https://learn.chatgpt.com/docs/codex/ide) | Using open files and selected code as context and reviewing edits in place. | An Obsidian task has explicit text fields, so another open note is never automatically attached by the plugin. | You must paste the excerpt you want considered. There is no editor selection handoff. |
-| [Claude Code in VS Code](https://code.claude.com/docs/en/vs-code) | Reviewing plans and project edits beside source files. | The same Draft, Memory and Responses layout works for all three programs. Your notes remain readable after disabling Taskmaster. | There is no inline code comparison or accept-changes control. Review implementation separately. |
-| [Antigravity CLI](https://antigravity.google/docs/cli/reference/?app=antigravity) | Working directly with the agent's own modes and commands. | Taskmaster lists Gemini models, requests plan mode and queues additions for the next draft so the sent request stays stable. | You cannot steer a running turn here. For a change of direction, cancel and review the draft before resending. |
+**Control over what goes into the next turn.** Instead of relying on which files are open or selected in [VS Code](https://code.claude.com/docs/en/vs-code) or [another editor](https://learn.chatgpt.com/docs/codex/ide), you can check the task summary and paste the exact excerpt you want to discuss. Taskmaster never attaches another note just because it is open.
+
+**A consistent planning workflow.** Taskmaster checks the structure of each reply before replacing Memory. It also sets up each program for planning:
+
+- [Codex CLI](https://learn.chatgpt.com/docs/codex/cli): Taskmaster requests a temporary, read-only run with the shell disabled.
+- [Claude Code](https://code.claude.com/docs/en/interactive-mode): Taskmaster sends a single request with tools and session persistence disabled.
+- [Antigravity CLI](https://antigravity.google/docs/cli/reference/?app=antigravity): Taskmaster requests plan mode and denies file writes, edits and shell commands in the permission settings.
+
+The panel is for planning, not applying code changes. Additions made during a run go into the next draft. To change the current request, cancel it and review the draft before resending.
 
 ## What stays under your control
 
